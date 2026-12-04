@@ -247,6 +247,9 @@ currently **version 1.4.0**.
 
 - **[xrplme-mcp-client](https://github.com/DaimyoVegan/xrplme-mcp-client)** —
   client examples and working payment flows.
+- **[xrplme-voice-studio](https://github.com/DaimyoVegan/xrplme-voice-studio)** —
+  91 voiceover voices in 16 languages, $1.00 per voiceover up to 1,000 characters,
+  paid in XRP. Catalogue and ordering at <https://xrplme.online/voices.html>.
 - **Website / API docs:** <https://xrplme.online/api-docs.html>
 
 ---
