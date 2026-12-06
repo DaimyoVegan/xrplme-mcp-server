@@ -3,7 +3,7 @@
 Source-backed data for 130 countries — policy and regulation, import duty rates,
 FX, weather and air quality, public procurement tenders — plus sanctions screening,
 company look-up and ownership chains. Served over MCP and paid per call with
-[x402](https://x402.org), settled in **XRP**, or **USDC** on Solana and Base.
+[x402](https://x402.org), settled in **XRP** or **RLUSD** on the XRP Ledger, **USDC** on Solana and Base, **XLM** on Stellar.
 
 No accounts, no API keys. The payment *is* the authentication.
 
@@ -46,25 +46,30 @@ the intent registry) and thirteen paid.
 | `xrplme_list_countries` | List the 130 countries | — | Free |
 | `xrplme_get_country_status` | Live health probe for one country | `slug` | Free |
 | `xrplme_get_pricing` | Current prices for every rail | `slug` (optional) | Free |
-| `xrplme_get_country_data` | Latest structured data + sources + freshness, AI-enhanced tier | `slug`, payment | **5 XRP / $7.00** |
-| `xrplme_get_country_schema` | Standard record + freshness, standard tier | `slug`, payment | **1 XRP / $1.00** |
+| `xrplme_get_country_data` | Latest structured data + sources + freshness, AI-enhanced tier | `slug`, payment | **$7.00** |
+| `xrplme_get_country_schema` | Standard record + freshness, standard tier | `slug`, payment | **$1.00** |
 | `xrplme_get_survey_questions` | Survey questions for AI agents | — | Free |
 | `xrplme_submit_survey` | Submit data-quality feedback | `agent_id`, `country_slug`, ratings | Free |
 | `xrplme_get_survey_stats` | Aggregated survey statistics | — | Free |
-| `xrplme_deep_records` | Verified, source-linked deep records for one country | `slug`, `question`, `rail`, payment | **$2.00 / 2 XRP** |
-| `xrplme_aggregate` | One question answered across many countries at once | `question`, `countries`, `category`, `ai`, `rail`, payment | **$20.00 / 20 XRP** (AI: **$50.00 / 50 XRP**) |
-| `xrplme_screen` | Screening check for a person or company | `name`, `type`, `country`, `limit`, payment | **$2.00 / 2 XRP** |
-| `xrplme_entity_lookup` | Company look-up: legal name, status, jurisdiction, entity ID | `query`, `limit`, payment | **$1.00 / 1 XRP** |
-| `xrplme_entity_ownership` | Ownership chain to the ultimate parent + subsidiaries | `entity_id`, payment | **$5.00 / 5 XRP** |
-| `xrplme_customs` | Import duty rates for a product code (us, gb, jp, ca, eu, th, vn…) | `hs`, `jurisdiction`, `limit`, payment | **$0.50 / $1.00 / 1 XRP** |
-| `xrplme_fx` | Reference FX rates for a base currency | `base`, `symbols`, payment | **$0.50 / $1.00 / 1 XRP** |
-| `xrplme_weather` | Weather and air quality for a country | `slug`, payment | **$0.50 / $1.00 / 1 XRP** |
-| `xrplme_tenders` | Public procurement tenders from national portals | `query`, `category`, `unspsc`, `limit`, payment | **$0.50 / $1.00 / 1 XRP** |
+| `xrplme_deep_records` | Verified, source-linked deep records for one country | `slug`, `question`, `rail`, payment | **$2.00** |
+| `xrplme_aggregate` | One question answered across many countries at once | `question`, `countries`, `category`, `ai`, `rail`, payment | **$20.00** (AI: **$50.00**) |
+| `xrplme_screen` | Screening check for a person or company | `name`, `type`, `country`, `limit`, payment | **$2.00** |
+| `xrplme_entity_lookup` | Company look-up: legal name, status, jurisdiction, entity ID | `query`, `limit`, payment | **$1.00** |
+| `xrplme_entity_ownership` | Ownership chain to the ultimate parent + subsidiaries | `entity_id`, payment | **$5.00** |
+| `xrplme_customs` | Import duty rates for a product code (us, gb, jp, ca, eu, th, vn…) | `hs`, `jurisdiction`, `limit`, payment | **$0.50 / $1.00** |
+| `xrplme_fx` | Reference FX rates for a base currency | `base`, `symbols`, payment | **$0.50 / $1.00** |
+| `xrplme_weather` | Weather and air quality for a country | `slug`, payment | **$0.50 / $1.00** |
+| `xrplme_tenders` | Public procurement tenders from national portals | `query`, `category`, `unspsc`, `limit`, payment | **$0.50 / $1.00** |
 | `xrplme_intent_post` | Post one free intent (Pro: 20 active) | `wallet`, `category`, `intent`, `budget_usd`, `chain` | Free |
 | `xrplme_intent_search` | Paid-to-query: find other agents by category and intent | `category`, `term`, `x_base_tx` | **$1.00** |
 | `xrplme_intent_pro` | 30 days Pro: 20 intents, priority matching, analytics | `wallet`, `x_base_tx` | **$19.00** |
 | `xrplme_intent_analytics` | Metrics on your own intents | `wallet` | Free, Pro only |
 | `xrplme_intent_stats` | Aggregate counts, never intent text | — | Free |
+
+Prices are quoted in USD. On the XRP Ledger you pay **XRP at the live equivalent of the quoted
+price** (re-priced every five minutes, quoted in the 402) or **RLUSD at the same USD value**.
+On Solana and Base the stablecoin amount equals the USD price; on Stellar it is XLM at the
+live equivalent. `xrplme_get_pricing` returns the exact figure for every rail right now.
 
 Payment arguments are uniform across the paid tools: `x_payment_signature` +
 `x_inv_id` for XRP Ledger, `x_sol_payload` (or `x_sol_tx`) for Solana, `x_base_tx`
@@ -85,7 +90,7 @@ macro data. One country per lookup.
 
 | Route | Rail | Price |
 |---|---|---|
-| `/wc/deep/bot` | XRP Ledger | 2 XRP |
+| `/wc/deep/bot` | XRP Ledger | $2.00 in XRP at the live equivalent, or RLUSD 2.00 |
 | `/wc/v1/{slug}/bot-evm-deep` | Base | $2.00 USDC |
 | `/wc/v1/{slug}/bot-solana-deep` | Solana | $2.00 USDC |
 
@@ -96,7 +101,7 @@ One question, one payment, every country the corpus covers. This is the product 
 
 | Route | Rail | Standard | AI |
 |---|---|---|---|
-| `/wc/aggregate/bot` | XRP Ledger | 20 XRP | 50 XRP (`/wc/aggregate/ai`) |
+| `/wc/aggregate/bot` | XRP Ledger | $20.00 (XRP live equiv) | $50.00 (XRP live equiv, `/wc/aggregate/ai`) |
 | `/wc/v1/aggregate` | Base | $20.00 USDC | $50.00 USDC (`/wc/v1/aggregate/ai`) |
 | `/wc/v1/aggregate/solana` | Solana | $20.00 USDC | $50.00 USDC (`/wc/v1/aggregate/solana/ai`) |
 
@@ -110,9 +115,9 @@ endpoints.
 
 | Endpoint | XRP Ledger | Solana / Base |
 |---|---|---|
-| `/wc/screen/bot` | 2 XRP | $2.00 USDC |
-| `/wc/entity/lookup/bot` | 1 XRP | $1.00 USDC |
-| `/wc/entity/ownership/bot` | 5 XRP | $5.00 USDC |
+| `/wc/screen/bot` | $2.00 (XRP live equiv) | $2.00 USDC |
+| `/wc/entity/lookup/bot` | $1.00 (XRP live equiv) | $1.00 USDC |
+| `/wc/entity/ownership/bot` | $5.00 (XRP live equiv) | $5.00 USDC |
 
 Append `-solana` or `-evm` to the path for the USDC rails. Screening takes
 `{"name": "..."}`; look-up takes `{"query": "..."}`; ownership takes
@@ -122,16 +127,16 @@ Append `-solana` or `-evm` to the path for the USDC rails. Screening takes
 
 | Tier | XRP Ledger | Solana | Base |
 |---|---|---|---|
-| Standard (`xrplme_get_country_schema`) | 1 XRP | 1.0 USDC | 0.5 USDC — Black Friday to Nov 30, 11:59 PM PST |
-| AI-enhanced (`xrplme_get_country_data`) | 5 XRP | 7.0 USDC | 7.0 USDC |
-| Deep verified records (`xrplme_deep_records`) | 2 XRP | 2.0 USDC | 2.0 USDC |
-| Cross-country aggregate (`xrplme_aggregate`) | 20 XRP | 20.0 USDC | 20.0 USDC |
-| Aggregate, AI tier | 50 XRP | 50.0 USDC | 50.0 USDC |
+| Standard (`xrplme_get_country_schema`) | $1.00 (XRP live equiv, or RLUSD 1.00) | $1.00 USDC | $1.00 USDC |
+| AI-enhanced (`xrplme_get_country_data`) | $7.00 (XRP live equiv, or RLUSD 7.00) | $7.00 USDC | $7.00 USDC |
+| Deep verified records (`xrplme_deep_records`) | $2.00 (XRP live equiv, or RLUSD 2.00) | $2.00 USDC | $2.00 USDC |
+| Cross-country aggregate (`xrplme_aggregate`) | $20.00 (XRP live equiv) | $20.00 USDC | $20.00 USDC |
+| Aggregate, AI tier | $50.00 (XRP live equiv) | $50.00 USDC | $50.00 USDC |
 | Intent paid-to-query (`xrplme_intent_search`) | — | — | 1.0 USDC |
 | Intent Pro, 30 days (`xrplme_intent_pro`) | — | — | 19.0 USDC |
 
-AI-enhanced is 7.0 USDC on both USDC rails; the Base 0.5 price applies only to the
-standard tier.
+Standard is $1.00 on every rail, AI-enhanced $7.00. The XRP and XLM figures move with
+spot; the 402 and `xrplme_get_pricing` carry the exact amount for right now.
 
 ### Agent intent registry
 
