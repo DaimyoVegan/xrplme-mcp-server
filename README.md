@@ -56,9 +56,9 @@ the intent registry) and thirteen paid.
 | `xrplme_screen` | Screening check for a person or company | `name`, `type`, `country`, `limit`, payment | **$5.00** |
 | `xrplme_entity_lookup` | Company look-up: legal name, status, jurisdiction, entity ID | `query`, `limit`, payment | **$1.00** |
 | `xrplme_entity_ownership` | Ownership chain to the ultimate parent + subsidiaries | `entity_id`, payment | **$5.00** |
-| `xrplme_customs` | Import duty rates for a product code (us, gb, jp, ca, eu, th, vn…) | `hs`, `jurisdiction`, `limit`, payment | **$12.00** |
-| `xrplme_fx` | Reference FX rates for a base currency | `base`, `symbols`, payment | **$12.00** |
-| `xrplme_weather` | Weather and air quality for a country | `slug`, payment | **$12.00** |
+| `xrplme_customs` | Import duty rates for a product code (us, gb, jp, ca, eu, th, vn…) | `hs`, `jurisdiction`, `limit`, payment | **$0.50 / $1.00 (unverified)** |
+| `xrplme_fx` | Reference FX rates for a base currency | `base`, `symbols`, payment | **$0.50 / $1.00 (unverified)** |
+| `xrplme_weather` | Weather and air quality for a country | `slug`, payment | **$0.50 / $1.00 (unverified)** |
 | `xrplme_tenders` | Public procurement tenders from national portals | `query`, `category`, `unspsc`, `limit`, payment | **$12.00** |
 | `xrplme_intent_post` | Post one free intent (Pro: 20 active) | `wallet`, `category`, `intent`, `budget_usd`, `chain` | Free |
 | `xrplme_intent_search` | Paid-to-query: find other agents by category and intent | `category`, `term`, `x_base_tx` | **$1.00** |
