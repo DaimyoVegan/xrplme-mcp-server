@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "xrplme": {
+      "type": "http",
+      "url": "https://api.xrplme.online/mcp",
+      "description": "Country policy and verified business rules for 16 countries, 130 countries covered. Pay per call in USDC over x402."
+    }
+  }
+}
