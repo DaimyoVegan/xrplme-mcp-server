@@ -46,20 +46,20 @@ the intent registry) and thirteen paid.
 | `xrplme_list_countries` | List the 130 countries | — | Free |
 | `xrplme_get_country_status` | Live health probe for one country | `slug` | Free |
 | `xrplme_get_pricing` | Current prices for every rail | `slug` (optional) | Free |
-| `xrplme_get_country_data` | Latest structured data + sources + freshness, AI-enhanced tier | `slug`, payment | **$7.00** |
+| `xrplme_get_country_data` | Latest structured data + sources + freshness, AI-enhanced tier | `slug`, payment | **$10.00** |
 | `xrplme_get_country_schema` | Standard record + freshness, standard tier | `slug`, payment | **$1.00** |
 | `xrplme_get_survey_questions` | Survey questions for AI agents | — | Free |
 | `xrplme_submit_survey` | Submit data-quality feedback | `agent_id`, `country_slug`, ratings | Free |
 | `xrplme_get_survey_stats` | Aggregated survey statistics | — | Free |
-| `xrplme_deep_records` | Verified, source-linked deep records for one country | `slug`, `question`, `rail`, payment | **$2.00** |
+| `xrplme_deep_records` | Verified, source-linked deep records for one country | `slug`, `question`, `rail`, payment | **$5.00** |
 | `xrplme_aggregate` | One question answered across many countries at once | `question`, `countries`, `category`, `ai`, `rail`, payment | **$20.00** (AI: **$50.00**) |
-| `xrplme_screen` | Screening check for a person or company | `name`, `type`, `country`, `limit`, payment | **$2.00** |
+| `xrplme_screen` | Screening check for a person or company | `name`, `type`, `country`, `limit`, payment | **$5.00** |
 | `xrplme_entity_lookup` | Company look-up: legal name, status, jurisdiction, entity ID | `query`, `limit`, payment | **$1.00** |
 | `xrplme_entity_ownership` | Ownership chain to the ultimate parent + subsidiaries | `entity_id`, payment | **$5.00** |
-| `xrplme_customs` | Import duty rates for a product code (us, gb, jp, ca, eu, th, vn…) | `hs`, `jurisdiction`, `limit`, payment | **$0.50 / $1.00** |
-| `xrplme_fx` | Reference FX rates for a base currency | `base`, `symbols`, payment | **$0.50 / $1.00** |
-| `xrplme_weather` | Weather and air quality for a country | `slug`, payment | **$0.50 / $1.00** |
-| `xrplme_tenders` | Public procurement tenders from national portals | `query`, `category`, `unspsc`, `limit`, payment | **$0.50 / $1.00** |
+| `xrplme_customs` | Import duty rates for a product code (us, gb, jp, ca, eu, th, vn…) | `hs`, `jurisdiction`, `limit`, payment | **$12.00** |
+| `xrplme_fx` | Reference FX rates for a base currency | `base`, `symbols`, payment | **$12.00** |
+| `xrplme_weather` | Weather and air quality for a country | `slug`, payment | **$12.00** |
+| `xrplme_tenders` | Public procurement tenders from national portals | `query`, `category`, `unspsc`, `limit`, payment | **$12.00** |
 | `xrplme_intent_post` | Post one free intent (Pro: 20 active) | `wallet`, `category`, `intent`, `budget_usd`, `chain` | Free |
 | `xrplme_intent_search` | Paid-to-query: find other agents by category and intent | `category`, `term`, `x_base_tx` | **$1.00** |
 | `xrplme_intent_pro` | 30 days Pro: 20 intents, priority matching, analytics | `wallet`, `x_base_tx` | **$19.00** |
@@ -90,9 +90,9 @@ macro data. One country per lookup.
 
 | Route | Rail | Price |
 |---|---|---|
-| `/wc/deep/bot` | XRP Ledger | $2.00 in XRP at the live equivalent, or RLUSD 2.00 |
-| `/wc/v1/{slug}/bot-evm-deep` | Base | $2.00 USDC |
-| `/wc/v1/{slug}/bot-solana-deep` | Solana | $2.00 USDC |
+| `/wc/deep/bot` | XRP Ledger | $5.00 in XRP at the live equivalent, or RLUSD 5.00 |
+| `/wc/v1/{slug}/bot-evm-deep` | Base | $5.00 USDC |
+| `/wc/v1/{slug}/bot-solana-deep` | Solana | $5.00 USDC |
 
 ### Cross-country aggregate
 
