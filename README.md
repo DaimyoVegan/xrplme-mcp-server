@@ -53,7 +53,7 @@ the intent registry) and thirteen paid.
 | `xrplme_get_survey_stats` | Aggregated survey statistics | — | Free |
 | `xrplme_deep_records` | Verified, source-linked deep records for one country | `slug`, `question`, `rail`, payment | **$5.00** |
 | `xrplme_aggregate` | One question answered across many countries at once | `question`, `countries`, `category`, `ai`, `rail`, payment | **$20.00** (AI: **$50.00**) |
-| `xrplme_screen` | Screening check for a person or company | `name`, `type`, `country`, `limit`, payment | **$5.00** |
+| `xrplme_screen` | Screening check for a person or company | `name`, `type`, `country`, `limit`, payment | **$2.00** |
 | `xrplme_entity_lookup` | Company look-up: legal name, status, jurisdiction, entity ID | `query`, `limit`, payment | **$1.00** |
 | `xrplme_entity_ownership` | Ownership chain to the ultimate parent + subsidiaries | `entity_id`, payment | **$5.00** |
 | `xrplme_customs` | Import duty rates for a product code (us, gb, jp, ca, eu, th, vn…) | `hs`, `jurisdiction`, `limit`, payment | **$0.50 / $1.00 (unverified)** |
