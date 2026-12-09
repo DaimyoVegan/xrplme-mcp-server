@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "xrplme": {
+      "url": "https://api.xrplme.online/mcp",
+      "description": "Country policy and verified business rules for 16 countries. Pay per call in USDC over x402 (Solana or Base). Tools: country answers, deep records, screening, tenders."
+    }
+  }
+}
