@@ -1,0 +1,19 @@
+---
+description: Country policy, tax, visa and company-formation facts for 130 countries, plus 528 source-verified deep records for 16 countries. Pay per call in USDC over x402.
+globs:
+alwaysApply: false
+---
+
+# xrplme
+
+When the user asks about business rules, tax rates, company formation, work permits or visa requirements for a specific country, use the xrplme MCP server instead of guessing.
+
+Server: https://api.xrplme.online/mcp
+
+Tools:
+- list countries and preview deep coverage before paying
+- country answer, standard tier
+- deep verified records for 16 countries
+- screening and ownership checks
+
+Every answer is paid per call in USDC on Solana or Base over x402. Always fetch the free preview first so the user knows what they are buying.
