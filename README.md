@@ -9,7 +9,7 @@ chains. Served over MCP and paid per call with
 No accounts, no API keys. The payment *is* the authentication.
 
 **Live endpoint:** `https://api.xrplme.online/mcp` — Streamable HTTP transport.
-**Tools exposed:** 23. **Deep record sets:** 16 countries. **Server version:** 1.5.0.
+**Tools exposed:** 23. **Deep record sets:** 16 countries. **Server version:** 1.5.1.
 
 > **What this repository is.** It documents the hosted server: the endpoint, the
 > tools, the prices, and how to connect. The server implementation itself is not
@@ -245,7 +245,7 @@ proof of payment.
 
 Listed in the official MCP Registry as
 [`io.github.DaimyoVegan/xrplme-paid`](https://registry.modelcontextprotocol.io/v0.1/servers?search=xrplme-paid),
-currently **version 1.5.0**.
+currently **version 1.5.1**.
 
 ---
 
