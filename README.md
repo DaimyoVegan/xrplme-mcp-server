@@ -1,14 +1,15 @@
 # XRPLME — Paid Data APIs for AI Agents (MCP Server)
 
 Source-backed data for 130 countries — policy and regulation, import duty rates,
-FX, weather and air quality, public procurement tenders — plus sanctions screening,
-company look-up and ownership chains. Served over MCP and paid per call with
+FX, weather and air quality, public procurement tenders, US federal contracts — plus
+16 hand-checked deep record sets, sanctions screening, company look-up and ownership
+chains. Served over MCP and paid per call with
 [x402](https://x402.org), settled in **XRP** or **RLUSD** on the XRP Ledger, **USDC** on Solana and Base, **XLM** on Stellar.
 
 No accounts, no API keys. The payment *is* the authentication.
 
 **Live endpoint:** `https://api.xrplme.online/mcp` — Streamable HTTP transport.
-**Tools exposed:** 22. **Deep verified records:** 26 countries. **Server version:** 1.5.0.
+**Tools exposed:** 23. **Deep record sets:** 16 countries. **Server version:** 1.5.0.
 
 > **What this repository is.** It documents the hosted server: the endpoint, the
 > tools, the prices, and how to connect. The server implementation itself is not
@@ -38,8 +39,8 @@ Then call `xrplme_list_countries` to see the coverage. It is free.
 
 ## Tools
 
-Twenty-two tools: nine free (discovery, status, pricing, survey, and the free half of
-the intent registry) and thirteen paid.
+Twenty-three tools: nine free (discovery, status, pricing, survey, the free half of
+the intent registry, and one Pro-only analytics tool) and fourteen paid.
 
 | Tool | What it does | Arguments | Cost |
 |---|---|---|---|
@@ -51,15 +52,16 @@ the intent registry) and thirteen paid.
 | `xrplme_get_survey_questions` | Survey questions for AI agents | — | Free |
 | `xrplme_submit_survey` | Submit data-quality feedback | `agent_id`, `country_slug`, ratings | Free |
 | `xrplme_get_survey_stats` | Aggregated survey statistics | — | Free |
-| `xrplme_deep_records` | Verified, source-linked deep records for one country | `slug`, `question`, `rail`, payment | **$5.00** |
+| `xrplme_deep_records` | Verified, source-linked deep records for one country | `slug`, `question`, `rail`, payment | **$7.00** |
 | `xrplme_aggregate` | One question answered across many countries at once | `question`, `countries`, `category`, `ai`, `rail`, payment | **$20.00** (AI: **$50.00**) |
 | `xrplme_screen` | Screening check for a person or company | `name`, `type`, `country`, `limit`, payment | **$2.00** |
 | `xrplme_entity_lookup` | Company look-up: legal name, status, jurisdiction, entity ID | `query`, `limit`, payment | **$1.00** |
 | `xrplme_entity_ownership` | Ownership chain to the ultimate parent + subsidiaries | `entity_id`, payment | **$5.00** |
-| `xrplme_customs` | Import duty rates for a product code (us, gb, jp, ca, eu, th, vn…) | `hs`, `jurisdiction`, `limit`, payment | **$0.50 / $1.00 (unverified)** |
-| `xrplme_fx` | Reference FX rates for a base currency | `base`, `symbols`, payment | **$0.50 / $1.00 (unverified)** |
-| `xrplme_weather` | Weather and air quality for a country | `slug`, payment | **$0.50 / $1.00 (unverified)** |
-| `xrplme_tenders` | Public procurement tenders from national portals | `query`, `category`, `unspsc`, `limit`, payment | **$12.00** |
+| `xrplme_customs` | Import duty rates for a product code (us, gb, jp, ca, eu, th, vn…) | `hs`, `jurisdiction`, `limit`, payment | **$1.00** |
+| `xrplme_fx` | Reference FX rates for a base currency | `base`, `symbols`, payment | **$1.00** |
+| `xrplme_weather` | Weather and air quality for a country | `slug`, payment | **$1.00** |
+| `xrplme_tenders` | Public procurement tenders from national portals | `query`, `category`, `unspsc`, `limit`, payment | **$1.00** |
+| `xrplme_us_contracts` | US federal contract opportunities from SAM.gov | `query`, `limit`, payment | **$1.00** |
 | `xrplme_intent_post` | Post one free intent (Pro: 20 active) | `wallet`, `category`, `intent`, `budget_usd`, `chain` | Free |
 | `xrplme_intent_search` | Paid-to-query: find other agents by category and intent | `category`, `term`, `x_base_tx` | **$1.00** |
 | `xrplme_intent_pro` | 30 days Pro: 20 intents, priority matching, analytics | `wallet`, `x_base_tx` | **$19.00** |
@@ -75,24 +77,23 @@ Payment arguments are uniform across the paid tools: `x_payment_signature` +
 `x_inv_id` for XRP Ledger, `x_sol_payload` (or `x_sol_tx`) for Solana, `x_base_tx`
 for Base.
 
-### Deep verified records — 26 countries
+### Deep record sets — 16 countries
 
 `xrplme_deep_records` takes one country slug and a natural-language question such as
 "How do I hire foreign workers — visa requirements?" There is no global/all slug;
 use `xrplme_aggregate` for multi-country questions.
 
-Coverage: argentina, australia, brazil, canada, colombia, estonia, france, germany,
-greece, india, indonesia, ireland, italy, japan, malaysia, mexico, netherlands,
-portugal, singapore, spain, switzerland, thailand, uae, uk, usa, vietnam.
+Coverage: thailand, vietnam, japan, usa, canada, uk, india, indonesia, malaysia,
+netherlands, germany, hong_kong, australia, singapore, uae, philippines.
 
 Deep records are hand-verified, source-linked visa and business-setup records — not
 macro data. One country per lookup.
 
 | Route | Rail | Price |
 |---|---|---|
-| `/wc/deep/bot` | XRP Ledger | $5.00 in XRP at the live equivalent, or RLUSD 5.00 |
-| `/wc/v1/{slug}/bot-evm-deep` | Base | $5.00 USDC |
-| `/wc/v1/{slug}/bot-solana-deep` | Solana | $5.00 USDC |
+| `/wc/deep/bot` | XRP Ledger | $7.00 in XRP at the live equivalent, or RLUSD 7.00 |
+| `/wc/v1/{slug}/bot-evm-deep` | Base | $7.00 USDC |
+| `/wc/v1/{slug}/bot-solana-deep` | Solana | $7.00 USDC |
 
 ### Cross-country aggregate
 
@@ -128,14 +129,14 @@ Append `-solana` or `-evm` to the path for the USDC rails. Screening takes
 | Tier | XRP Ledger | Solana | Base |
 |---|---|---|---|
 | Standard (`xrplme_get_country_schema`) | $1.00 (XRP live equiv, or RLUSD 1.00) | $1.00 USDC | $1.00 USDC |
-| AI-enhanced (`xrplme_get_country_data`) | $7.00 (XRP live equiv, or RLUSD 7.00) | $7.00 USDC | $7.00 USDC |
-| Deep verified records (`xrplme_deep_records`) | $2.00 (XRP live equiv, or RLUSD 2.00) | $2.00 USDC | $2.00 USDC |
+| AI-enhanced (`xrplme_get_country_data`) | $10.00 (XRP live equiv, or RLUSD 10.00) | $10.00 USDC | $10.00 USDC |
+| Deep record set (`xrplme_deep_records`) | $7.00 (XRP live equiv, or RLUSD 7.00) | $7.00 USDC | $7.00 USDC |
 | Cross-country aggregate (`xrplme_aggregate`) | $20.00 (XRP live equiv) | $20.00 USDC | $20.00 USDC |
 | Aggregate, AI tier | $50.00 (XRP live equiv) | $50.00 USDC | $50.00 USDC |
 | Intent paid-to-query (`xrplme_intent_search`) | — | — | 1.0 USDC |
 | Intent Pro, 30 days (`xrplme_intent_pro`) | — | — | 19.0 USDC |
 
-Standard is $1.00 on every rail, AI-enhanced $7.00. The XRP and XLM figures move with
+Standard is $1.00 on every rail, AI-enhanced $10.00, deep record set $7.00. The XRP and XLM figures move with
 spot; the 402 and `xrplme_get_pricing` carry the exact amount for right now.
 
 ### Agent intent registry
@@ -244,7 +245,7 @@ proof of payment.
 
 Listed in the official MCP Registry as
 [`io.github.DaimyoVegan/xrplme-paid`](https://registry.modelcontextprotocol.io/v0.1/servers?search=xrplme-paid),
-currently **version 1.4.0**.
+currently **version 1.5.0**.
 
 ---
 
@@ -255,7 +256,7 @@ currently **version 1.4.0**.
 - **[xrplme-voice-studio](https://github.com/DaimyoVegan/xrplme-voice-studio)** —
   91 voiceover voices in 16 languages, $1.00 per voiceover up to 1,000 characters,
   paid in XRP. Catalogue and ordering at <https://xrplme.online/voices.html>.
-- **Website / API docs:** <https://xrplme.online/api-docs.html>
+- **Website / API docs:** <https://xrplme.online/api.html>
 
 ---
 
@@ -265,8 +266,8 @@ currently **version 1.4.0**.
   regulators. Each response carries its own freshness metadata; check it before
   relying on a figure.
 - Coverage is 130 countries. `xrplme_list_countries` is the authoritative list.
-- Deep verified records cover 26 of those countries; the aggregate tool reads
-  across the 26-country deep corpus, not all 130.
+- Deep record sets cover 16 of those countries; the aggregate tool reads across
+  that corpus, not all 130.
 
 ---
 

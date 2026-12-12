@@ -3,7 +3,7 @@
     "xrplme": {
       "type": "http",
       "url": "https://api.xrplme.online/mcp",
-      "description": "Country policy and verified business rules for 16 countries, 130 countries covered. Pay per call in USDC over x402."
+      "description": "Country policy data for 130 countries, 16 deep record sets, customs, FX, weather, tenders, US contracts, sanctions screening, company and ownership data. Pay per call in XRP or RLUSD on XRPL, USDC on Solana or Base."
     }
   }
 }
